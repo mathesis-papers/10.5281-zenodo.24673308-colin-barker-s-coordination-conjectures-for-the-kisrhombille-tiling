@@ -1,0 +1,15 @@
+{
+  "id": "sloane298040",
+  "revision": 2,
+  "problem_ids": ["sloane298040", "sloane298038"],
+  "topic": "Coordination sequences of the kisrhombille tiling, including Colin Barker's generating-function conjectures for the edge and face roots",
+  "title": "Colin Barker's coordination conjectures for the kisrhombille tiling",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We prove Colin Barker's generating-function conjecture of 1 April 2020 (OEIS A298040, revision 36, Formula section, entry headed \"Conjectures from Colin Barker, Apr 01 2020\") by computing the exact distances from an edge midpoint in the kisrhombille tiling. Its shells have size 10n at positive even radii and 8n at odd radii n ≥ 3; the first shell has size 4. Counting separately by the type of simplex and reversing the resulting distance counts also proves Barker's face-centred formula and gives a proof of the vertex-centred law recorded by Charlie Neder.",
+  "summary": "The written proof counts distance shells by simplex type at all three roots. KisrhombilleEdgeCoordination.result and KisrhombilleFaceCoordination.result prove the denominator-cleared edge and face generating functions in integer formal power series. Breadth-first enumeration checks the type counts through radius 40.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/5f96fce7d1fb35e25954e40160c2be097126744c/D5/S3/StatisticalMechanics/KisrhombilleEdgeCoordination.lean#L937"
+}

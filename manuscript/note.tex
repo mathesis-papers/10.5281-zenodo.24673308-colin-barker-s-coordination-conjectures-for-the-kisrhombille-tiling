@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Colin Barker's coordination conjectures for the kisrhombille tiling},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Coordination sequences; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Colin Barker's coordination conjectures\\ for the kisrhombille tiling}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Colin Barker's generating-function conjecture of 1 April 2020 (OEIS A298040, revision 36, Formula section, entry headed ``Conjectures from Colin Barker, Apr 01 2020'') by computing the exact distances from an edge midpoint in the kisrhombille tiling. Its shells have size $10n$ at positive even radii and $8n$ at odd radii $n\ge3$; the first shell has size $4$. Counting separately by the type of simplex and reversing the resulting distance counts also proves Barker's face-centred formula and gives a proof of the vertex-centred law recorded by Charlie Neder.
+\end{abstract}
+
+\section{The tiling and the formula}
+The coordination sequence of a graph at a chosen root counts vertices at each exact graph distance. Start with the triangular lattice, indexed by $(i,j)\in\mathbb Z^2$ in a basis of unit vectors at $60^\circ$. Barycentrically subdivide every triangle. Each small right triangle has a lattice vertex, an edge midpoint and a face centre, with angles $30^\circ$, $90^\circ$ and $60^\circ$, respectively. Adjacent small triangles reflect across their common side. Joining their incentres gives the regular polygons of sizes $4,6,12$ around their common subdivision vertices, so the subdivision is the dual specified in A298040~\cite{oeis}. This is distinct from the coordination sequence A072154 for the $4.6.12$ tiling itself~\cite[preprint, Table~2]{coloring}. The subdivision graph has as vertices the simplices of the original lattice and joins distinct simplices when one is contained in the other. In particular a vertex is adjacent to every face containing it. Lattice symmetries act transitively on edges, so we take the tetravalent root $E$ to be the edge from $(0,0)$ to $(1,0)$.
+
+\begin{theorem}\label{thm:main}
+Let $a(n)$ be the number of simplices at graph distance $n$ from $E$. Then $a(0)=1$, $a(1)=4$, and $a(n)=(9+(-1)^n)n$ for $n\ge2$. In $\mathbb Z[[x]]$ the generating function is
+\[
+ A(x)=\sum_{n\ge0}a(n)x^n
+ =\frac{1+4x+18x^2+16x^3+x^4-4x^5}{(1-x^2)^2}.
+\]
+\end{theorem}
+
+\section{Distances}
+Write $V(i,j)$ for a vertex, and $U(i,j)$ and $W(i,j)$ for the faces with offsets $\{(0,0),(1,0),(0,1)\}$ and $\{(1,0),(0,1),(1,1)\}$ from $(i,j)$. The other three types are edges $H(i,j)$, $B(i,j)$ and $D(i,j)$: their endpoints are, respectively, the pairs at offsets $\{(0,0),(1,0)\}$, $\{(0,0),(0,1)\}$ and $\{(1,0),(0,1)\}$. Thus $E=H(0,0)$.
+
+On a path starting at $E$ and ending at a vertex or face, an interior edge simplex can be removed. If its two path neighbours are a vertex and a face, they are directly incident; if they are two vertices, replace the interior edge by either containing face; if they are two faces, use either endpoint. A repeated path vertex can be removed along with the intervening walk. Therefore the shortest distance is one plus the distance in the vertex--face graph from the four neighbours of $E$.
+
+Assign the three coordinates $(X,Y,Z)$ and the score $M=\max(1,|X|,|Y|,|Z|)$ as follows:
+\[
+\begin{array}{c|ccc}
+ &X&Y&Z\\ \hline
+ V(i,j)&2i-1&2j&2(i+j)-1\\
+ U(i,j)&2i&2j+1&2(i+j)\\
+ W(i,j)&2i&2j+1&2(i+j)+2
+\end{array}
+\]
+The score is $1$ exactly at $V(0,0),V(1,0),U(0,0),W(0,-1)$. A vertex--face step changes each coordinate by $\pm1$, so the score gives a lower bound for the distance from $E$. For $M\ge2$, call a coordinate critical if its absolute value is at least $M-1$. To decrease $M$, it suffices to move every critical coordinate one unit towards zero; the others can grow by at most one.
+
+From a vertex the allowed increments are all sign triples except $(+,+,-)$ and $(-,-,+)$. Every prescription on at most two coordinates extends to an allowed triple, since the exclusions are opposites. If all three are critical, the required triple is not excluded: $Z=X+Y$ precludes $X,Y$ having the same sign opposite to $Z$.
+
+From $U$ the increment triples are $(-,-,-),(+,-,+),(-,+,+)$; those from $W$ are their negatives. Negating $(X,Y,Z)$ for $W$ also turns its relation $Z=X+Y+1$ into the relation $Z=X+Y-1$ for $U$. Thus it suffices to consider $U$. The forbidden pairs for the signs of critical coordinates are $X,Y$ both negative, $X<0<Z$, and $Y<0<Z$; each would force the remaining coordinate to have absolute value at least $2M-1>M$. Every other pair, and either sign of a single coordinate, can be moved towards zero. If all three are critical, the only extra forbidden sign pattern is $(+,+,-)$, impossible since $X+Y-1\ge 2M-3>0$. Hence the score descends to a neighbour of $E$ in $M-1$ steps. For every edge simplex other than $E$ the distance is one more than the minimum of the scores at its endpoints and two containing faces.
+
+\section{Counting balls and shells}\label{sec:count}
+Let $b(r)$ count the simplices at distance at most $r$. The distance conditions bound both $i$ and $j$ for each type, so the balls are finite. Reflection $(i,j)\mapsto(i+j,-j)$ fixes $E$ and exchanges $B$ with $D$ and $U$ with $W$. It remains to count the four types $V,U,H,B$.
+
+For $r\ge1$ the score condition cuts out the intersection of three integer intervals for $i,j,s=i+j$. Put $h=\lfloor r/2\rfloor$, $l=\lceil(1-r)/2\rceil$ and $u=\lfloor(1+r)/2\rfloor$. The interval triples for $V,U,W$ at radius $r$ are
+\[
+\begin{array}{c|ccc}
+       &i&j&s\\\hline
+ V &[l,u]&[-h,h]&[l,u]\\
+ U &[-h,h]&[l-1,u-1]&[-h,h]\\
+ W &[-h,h]&[l-1,u-1]&[-h-1,h-1].
+\end{array}
+\]
+For $H$ at radius $r\ge2$, take the union of the four radius-$r-1$ tests at $V(i,j)$, $V(i+1,j)$, $U(i,j)$ and $W(i,j-1)$. For $B$ use $V(i,j)$, $V(i,j+1)$, $U(i,j)$ and $W(i-1,j)$. The union for $H$ already includes $E$. In a shifted test at $(i+p,j+q)$, subtract $(p,q,p+q)$ from the three respective intervals.
+
+For clarity, the following cardinality rule gives the entries of the count table without any boundary conventions left implicit. For an interval triple $[L_i,U_i],[L_j,U_j],[L_s,U_s]$ with ordered endpoints, set $m_i=U_i-L_i+1$, $m_j=U_j-L_j+1$, and $C(t)=\binom{\max(t+2,1)}2$. The number with $i+j\le T$ in the first two intervals is
+\[
+ \begin{aligned}
+ z&=T-L_i-L_j,\\
+ F(T)&=C(z)-C(z-m_i)-C(z-m_j)+C(z-m_i-m_j).
+ \end{aligned}
+\]
+Indeed $C(z)$ counts pairs of nonnegative integers with sum at most $z$; the other terms exclude the pairs outside the bounds by translation. The triple has count $F(U_s)-F(L_s-1)$, or zero if an interval is empty. For each edge column take the sum of this count over nonempty subsets of its four tests, with sign $(-1)^{\#\text{tests}+1}$, intersecting each interval by taking the maximum lower and minimum upper endpoints. Substitution gives the following counts (the row $r=1$ comes directly from the four neighbours and $E$).
+\[
+\begin{array}{c|rrrr}
+\toprule
+r & V & U & H & B\\
+\midrule
+1 & 2 & 1 & 1 & 0\\
+2k+1,\ k\ge1 &3k^2+5k+2&3k^2+4k+1&3k^2+3k+1&3k^2+5k\\
+2k+2,\ k\ge0 &3k^2+7k+4&3k^2+8k+5&3k^2+9k+3&3k^2+7k+4\\
+\bottomrule
+\end{array}
+\]
+Thus $b(0)=1$, $b(2k+1)=18k^2+26k+5$ and $b(2k+2)=18k^2+46k+25$ for $k\ge0$. Subtracting consecutive ball sizes proves the shell formula. In particular these polynomials also give the partial sums in A298041~\cite{partial}. The formal series is
+\[
+ A(x)=1-4x+\frac{20x^2+8x(1+x^2)}{(1-x^2)^2},
+\]
+by summing the series of the positive even indices and of all positive odd indices before correcting the first shell. Expanding the numerator proves Theorem~\ref{thm:main}.
+
+Multiplication by $(1-x^2)^2$ gives Barker's recurrence $a(n)=2a(n-2)-a(n-4)$ for $n>5$. The recurrence at $n=5$ is not asserted in the source and fails there: its right-hand side is $44$, not $40$. The separate, unattributed Formula line asserting the parity rule for all $n>0$ fails at $n=1$, while Barker's $n>1$ formula holds exactly.
+
+\section{The other two roots}\label{sec:other}
+Use $V,E,F$ for lattice vertices, edges, and faces as classes, and let $S_{XY}(n)$ count class-$Y$ simplices at distance $n$ from a fixed class-$X$ simplex. Each class is transitive under lattice symmetries, and the numbers of translation orbits are $m_V=1$, $m_E=3$, $m_F=2$. Ordered pairs at distance $n$ modulo simultaneous translation can be counted by fixing a representative of either endpoint. This gives
+\[
+ m_X S_{XY}(n)=m_Y S_{YX}(n).
+\]
+The edge-root ball table gives, by subtraction, $(S_{EV},S_{EF})(2k)=(2k,8k)$ for $k\ge1$ and $(S_{EV},S_{EF})(2k+1)=(4k+2,4k+2)$ for $k\ge0$.
+
+To compute the remaining entries, put $H_k=\{(i,j):\max(|i|,|j|,|i+j|)\le k\}$. These are the triangular-lattice balls: a step changes each of the three coordinates by at most one, and the maximum can be attained as a path length by first cancelling opposite signs with steps $(\pm1,\mp1)$, then taking the remaining coordinate steps. Write $T_t=\{(i,j):i,j\ge0,\ i+j\le t\}$ in the integer lattice. For $k,t\ge0$, the sum $T_t+H_k$ is given by
+\[
+ -k\le i,j\le k+t,\qquad -k\le i+j\le k+t.
+\]
+Indeed, to write $(i,j)=(u,v)+(i-u,j-v)$ choose $u,v$ in the integer intervals $[\max(0,i-k),i+k]$ and $[\max(0,j-k),j+k]$ with $u+v$ in $[\max(0,i+j-k),\min(t,i+j+k)]$. The inequalities displayed ensure the intervals are nonempty and their sum interval meets the last interval: the sum of the lower endpoints is $\max(0,i-k,j-k,i+j-2k)$, which is at most both $t$ and $i+j+k$, and the sum of the upper endpoints is $i+j+2k$.
+
+The vertex--face path reduction also works when both endpoints are vertices or faces. Two vertex--face steps between vertices traverse at most one lattice edge, and every lattice edge can be traversed this way. Thus $S_{VV}(2k)=6k$ for $k\ge1$, by counting the six length-$k$ sides of the lattice hexagon without double-counting corners. A face is within $2k+1$ of the root vertex exactly when one of its corners is in $H_k$. The anchors of up faces therefore form $H_k-T_1$, and those of down faces have the same count by inversion. In the square $[-k,k+1]^2$ for $H_k+T_1$, the two excluded corners have $k(k+1)/2$ and $(k+1)(k+2)/2$ lattice points. Thus the total face ball has $2(3k^2+6k+3)$ faces and $S_{VF}(2k+1)=12k+6$ for $k\ge0$.
+
+For a root up face $U(0,0)$, a distinct target face is within $2k$, $k\ge1$, exactly when some pair of corners is at lattice distance at most $k-1$. Include the root itself in this test. The up-face anchors form $H_{k-1}+T_1-T_1=H_k$ since $T_1-T_1=H_1$ and lattice paths split at any intermediate radius. The down-face anchors form $H_{k-1}+T_2-(1,1)$, since their corner offsets are $(1,1)-T_1$. The latter region is $[-k,k]^2$ with $-k-1\le i+j\le k-1$; removing its two corners gives $(2k+1)^2-k(k-1)/2-(k+1)(k+2)/2=3k^2+3k$ anchors. Together with $|H_k|=3k^2+3k+1$, this gives $S_{FF}(2k)=12k$ for $k\ge1$. Vertex--face distances are odd and same-class vertex and face distances are even, by the reduction to the bipartite graph.
+
+\begin{corollary}\label{cor:roots}
+For positive $n$, the shell sizes at a lattice vertex are $6n$ for even $n$ and $12n$ for odd $n$; at a face centre they are $12n$ for even $n$ and $6n$ for odd $n$. Both have initial term $1$. Their respective generating functions are
+\[
+ \frac{1+12x+10x^2+12x^3+x^4}{(1-x^2)^2},\qquad
+ \frac{1+6x+22x^2+6x^3+x^4}{(1-x^2)^2}.
+\]
+The face-centred shell sizes satisfy Barker's recurrence $a(n)=2a(n-2)-a(n-4)$ for $n>4$.
+\end{corollary}
+\begin{proof}
+At a vertex root the positive even shells have $6k$ vertices and $6k$ edges, and the odd shells have $12k+6$ faces and $12k+6$ edges. At a face root the positive even shells have $12k$ faces and $12k$ edges, and the odd shells have $6k+3$ vertices and $6k+3$ edges. This uses the preceding formulas and pair reversal. Summing the parity series gives the two fractions, and the second numerator has degree $4$, which gives the recurrence.
+\end{proof}
+
+The vertex-centred formula is the one recorded by Neder (22 April 2019, Comments and Formula of A298036)~\cite{vertex}. Both constituent counts in each parity of the comment are incorrect for every $k\ge1$: at distance $2k$ there are $6k$ lattice vertices and $6k$ edge midpoints, not $3k$ each; at distance $2k+1$ there are $12k+6$ face centres and $12k+6$ edge midpoints, not $6(k+1)$ each. The odd-shell counts agree with the comment at $k=0$ only. The face-centred law proves the parity conjecture and Boyce's equivalent formulation in A298038, and the fraction and recurrence prove Barker's two Formula conjectures there (3 April 2020)~\cite{face}. Dividing the two generating functions by $1-x$ gives the ball series A298037 and A298039, respectively~\cite{otherballs}; in particular the vertex ball series gives Arndt's numerator and recurrence (for $n\ge5$). This does not assert an all-radius result for the primal tiling beyond the one already known~\cite{coloring}.
+
+\paragraph{Proof scope.}
+The following Lean declarations prove denominator-cleared generating functions over integer formal power series:
+\begin{itemize}
+\item \texttt{KisrhombilleEdgeCoordination.result}~\cite{lean}: the edge-root series.
+\item \texttt{KisrhombilleFaceCoordination.result}~\cite{leanface}: the face-root series.
+\end{itemize}
+The distance counts by simplex type, pair-reversal argument and vertex-root formula above have written proofs. Breadth-first enumeration in the incidence graph checks the type counts for the three roots through radius $40$.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{oeis} N. J. A. Sloane (entry author), C. Barker (conjectures), \emph{Coordination sequence of Dual(4.6.12) tiling with respect to a tetravalent node}, OEIS A298040, revision 36 (8 June 2024), Formula: ``Conjectures from Colin Barker, Apr 01 2020''. \url{https://oeis.org/A298040}.
+\bibitem{partial} N. J. A. Sloane, \emph{Partial sums of A298040}, OEIS A298041. \url{https://oeis.org/A298041}.
+\bibitem{vertex} N. J. A. Sloane, \emph{Coordination sequence of Dual(4.6.12) tiling with respect to a 12-valent node}, OEIS A298036. \url{https://oeis.org/A298036}.
+\bibitem{face} N. J. A. Sloane (entry author), C. Barker (conjectures), \emph{Coordination sequence of Dual(4.6.12) tiling with respect to a hexavalent node}, OEIS A298038. \url{https://oeis.org/A298038}.
+\bibitem{otherballs} N. J. A. Sloane, \emph{Partial sums of A298036} and \emph{Partial sums of A298038}, \href{https://oeis.org/A298037}{OEIS A298037} and \href{https://oeis.org/A298039}{OEIS A298039}.
+\bibitem{coloring} C. Goodman-Strauss and N. J. A. Sloane, \emph{A coloring-book approach to finding coordination sequences}, Acta Cryst. A \textbf{75} (2019), 121--134. \url{https://doi.org/10.1107/S2053273318014481}; \href{https://arxiv.org/abs/1803.08530}{arXiv:1803.08530}.
+\bibitem{lean} \emph{Edge-rooted kisrhombille coordination}, \href{https://github.com/the-omega-institute/trureturing/blob/5f96fce7d1fb35e25954e40160c2be097126744c/D5/S3/StatisticalMechanics/KisrhombilleEdgeCoordination.lean\#L937}{\texttt{KisrhombilleEdgeCoordination.lean}, line 937}.
+\bibitem{leanface} \emph{Face-rooted kisrhombille coordination}, \href{https://github.com/the-omega-institute/trureturing/blob/5f96fce7d1fb35e25954e40160c2be097126744c/D5/S3/StatisticalMechanics/KisrhombilleFaceCoordination.lean\#L968}{\texttt{KisrhombilleFaceCoordination.lean}, line 968}.
+\end{thebibliography}
+\endgroup
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

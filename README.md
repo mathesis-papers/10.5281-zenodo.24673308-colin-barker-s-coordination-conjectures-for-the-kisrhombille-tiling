@@ -1,9 +1,25 @@
-# Mathesis paper template
+# Colin Barker's coordination conjectures for the kisrhombille tiling
 
-One repository for one exact Mathesis paper version. This template has no selected paper and no example books.
+**Authors:** Haobo Ma, Wenlin Zhang
 
-Authors can start from the [Mathesis LaTeX manuscript template](docs/layer-mathesis/MANUSCRIPT.md) for papers and short notes. Our own short notes use it as their default reference; sections and length follow the mathematical argument.
+We prove Colin Barker's generating-function conjecture of 1 April 2020 (OEIS A298040, revision 36, Formula section, entry headed "Conjectures from Colin Barker, Apr 01 2020") by computing the exact distances from an edge midpoint in the kisrhombille tiling. Its shells have size 10n at positive even radii and 8n at odd radii n ≥ 3; the first shell has size 4. Counting separately by the type of simplex and reversing the resulting distance counts also proves Barker's face-centred formula and gives a proof of the vertex-centred law recorded by Charlie Neder.
 
-The upstream books template supplies the machinery; the Mathesis layer supplies the publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 2
+- Mathesis record: [sloane298040](https://mathesis-omega-research.apps.chrono-ai.fun/papers/sloane298040?version=2)
 
-Use [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `bash docs/layer-mathesis/mathesis fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update`; keep preparation run records outside the repository.
+## How to cite
+
+Haobo Ma, Wenlin Zhang (2026). Colin Barker's coordination conjectures for the kisrhombille tiling. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/sloane298040?version=2
+
+## Statement progress
+
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/5f96fce7d1fb35e25954e40160c2be097126744c/D5/S3/StatisticalMechanics/KisrhombilleEdgeCoordination.lean#L937) | No public receipt |
+| Corollary (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/5f96fce7d1fb35e25954e40160c2be097126744c/D5/S3/StatisticalMechanics/KisrhombilleEdgeCoordination.lean#L937) | No public receipt |
+
+## Contributions
+
+Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).
